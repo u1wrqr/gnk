@@ -11,3 +11,5 @@ npm run build       # промисловий режим → dist/
 npm run build:dev   # режим розробки → dist-dev/
 npm run preview     # http://localhost:4173
 ```
+
+- Configured ESLint and Prettier for code quality
