@@ -1,0 +1,16 @@
+// Головний файл стилів: змінні та домішки підключаються через @use в кожному частковому файлі
+@use "base/reset";
+@use "base/theme";
+
+@use "components/layout";
+@use "components/header";
+@use "components/footer";
+@use "components/panel";
+@use "components/button";
+@use "components/form";
+@use "components/toolbar";
+@use "components/stats";
+@use "components/list";
+@use "components/table";
+@use "components/progress";
+@use "components/api";

@@ -1,0 +1,35 @@
+@use "../abstracts" as *;
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-s);
+
+  &__cell {
+    padding: var(--space-s) rem(12);
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+
+    &--head {
+      font-weight: 700;
+      background: var(--color-surface-alt);
+    }
+  }
+}
+
+.code {
+  margin: 0;
+  padding: var(--space-s) rem(12);
+  overflow-x: auto;
+  font-family: $font-mono;
+  font-size: var(--font-s);
+  color: var(--color-code-text);
+  background: var(--color-code-bg);
+  border-radius: var(--radius-s);
+}

@@ -1,0 +1,73 @@
+@use "../abstracts" as *;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__empty {
+    padding: var(--space);
+    color: var(--color-muted);
+    text-align: center;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-s);
+  }
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space);
+  padding: rem(12) var(--space);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-s);
+  @include hover-lift;
+
+  &--selected {
+    background: var(--color-surface-alt);
+    border-color: var(--color-primary);
+  }
+
+  &--editing {
+    align-items: flex-start;
+  }
+
+  &__check {
+    width: rem(20);
+    height: rem(20);
+    accent-color: var(--color-primary);
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 rem(192);
+    min-width: 0;
+  }
+
+  &__name {
+    font-size: var(--font-base);
+    overflow-wrap: anywhere;
+  }
+
+  &__meta {
+    font-size: var(--font-s);
+    color: var(--color-muted);
+  }
+
+  &__fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    flex: 1 1 rem(288);
+  }
+
+  &__actions {
+    display: flex;
+    gap: var(--space-s);
+  }
+}

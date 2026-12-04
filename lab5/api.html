@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Довідник користувачів — Поєнко.dev</title>
+    <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/main.scss" />
+    <script type="module" src="/src/js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти до вмісту</a>
+    <div class="page">
+      <header class="header">
+        <a class="header__logo" href="index.html">Поєнко<span class="header__accent">.dev</span></a>
+        <nav class="header__nav" aria-label="Головна навігація">
+          <a class="header__link" href="index.html">Каталог</a>
+          <a class="header__link" href="tasks.html">Задачі</a>
+          <a class="header__link" href="strict.html">Строгий режим</a>
+          <a class="header__link header__link--active" href="api.html" aria-current="page">API</a>
+        </nav>
+      </header>
+
+      <main class="main" id="main">
+        <h1 class="main__title">Довідник користувачів</h1>
+        <p class="main__lead">
+          Дані з jsonplaceholder.typicode.com: список, пошук, фільтрація за містом і компанією,
+          посторінкове завантаження та паралельне завантаження публікацій і альбомів.
+        </p>
+
+        <section class="panel" aria-labelledby="search-title">
+          <h2 class="panel__title" id="search-title">Пошук</h2>
+          <div class="toolbar">
+            <div class="toolbar__field">
+              <label class="form__label" for="q">Пошук (запит ?q=)</label>
+              <input
+                class="form__input"
+                id="q"
+                type="search"
+                autocomplete="off"
+                placeholder="Ім’я, місто, компанія"
+              />
+            </div>
+            <div class="toolbar__field">
+              <label class="form__label" for="city">Місто</label>
+              <input class="form__input" id="city" type="text" autocomplete="off" />
+            </div>
+            <div class="toolbar__field">
+              <label class="form__label" for="company">Компанія</label>
+              <input class="form__input" id="company" type="text" autocomplete="off" />
+            </div>
+          </div>
+
+          <p class="status" id="meta" role="status" aria-live="polite"></p>
+
+          <div class="api-view" id="view" data-state="loading">
+            <div class="api-state" id="loading" role="status">
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="loading-text">Завантаження…</span>
+            </div>
+            <div class="api-state api-state--error" id="error" role="alert">
+              <p class="api-state__text" id="error-message"></p>
+              <p class="api-state__text" id="error-code"></p>
+              <button class="button button--primary" type="button" id="retry">Повторити</button>
+            </div>
+            <div class="api-state" id="empty">Нічого не знайдено.</div>
+            <ul class="cards" id="cards"></ul>
+            <button class="button button--primary more" type="button" id="more" hidden>
+              Показати ще
+            </button>
+          </div>
+
+          <section class="details" id="details" hidden aria-live="polite"></section>
+        </section>
+
+        <section class="panel" aria-labelledby="net-title">
+          <h2 class="panel__title" id="net-title">Дослідження мережі</h2>
+          <p class="panel__text">
+            Кнопки виконують запити для вкладки Network: простий і попередній (preflight) запити,
+            404, заблокований CORS, порівняння послідовного й паралельного завантаження.
+          </p>
+          <div class="toolbar">
+            <button class="button button--small" type="button" data-action="simple">
+              Простий GET
+            </button>
+            <button class="button button--small" type="button" data-action="header">
+              GET з X-Request-Id
+            </button>
+            <button class="button button--small" type="button" data-action="post">
+              POST (preflight)
+            </button>
+            <button class="button button--small" type="button" data-action="notfound">
+              Запит 404
+            </button>
+            <button class="button button--small" type="button" data-action="cors">
+              Заблокований CORS
+            </button>
+            <button class="button button--small" type="button" data-action="compare">
+              Послідовно / паралельно
+            </button>
+            <button class="button button--small" type="button" data-action="settled">
+              all і allSettled
+            </button>
+          </div>
+          <pre class="code" id="log" aria-label="Журнал вправ" hidden></pre>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Поєнко О.Ю. Черкаси, Україна</span>
+        <span>API: <code id="api-url"></code></span>
+        <a class="footer__link" href="mailto:hello@example.com">hello@example.com</a>
+      </footer>
+    </div>
+  </body>
+</html>
