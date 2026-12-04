@@ -1,0 +1,36 @@
+{
+  "name": "web-programming-labs",
+  "version": "1.0.0",
+  "description": "Лабораторні роботи з Web-програмування: каталог товарів і довідник користувачів",
+  "author": "Поєнко О.Ю.",
+  "license": "ISC",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:dev": "vite build --mode development --outDir dist-dev",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write ."
+  },
+  "browserslist": [
+    "defaults"
+  ],
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "autoprefixer": "^10.7.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "postcss": "^8.5.34",
+    "prettier": "^3.10.2",
+    "sass": "^1.108.2",
+    "vite": "^8.4.1"
+  }
+}
