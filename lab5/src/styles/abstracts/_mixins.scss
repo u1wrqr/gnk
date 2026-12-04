@@ -1,0 +1,53 @@
+@use "sass:map";
+@use "variables" as *;
+
+@mixin up($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin dark-scheme {
+  @media (prefers-color-scheme: dark) {
+    @content;
+  }
+}
+
+@mixin theme($palette) {
+  @each $name, $value in $palette {
+    --color-#{$name}: #{$value};
+  }
+}
+
+@mixin tokens($map) {
+  @each $name, $value in $map {
+    --#{$name}: #{$value};
+  }
+}
+
+@mixin focus-ring {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@mixin hover-lift($distance: 1px) {
+  transition: $transition;
+
+  &:hover {
+    transform: translateY(-$distance);
+  }
+
+  @include reduced-motion {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

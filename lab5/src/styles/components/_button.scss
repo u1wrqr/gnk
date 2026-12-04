@@ -1,0 +1,38 @@
+@use "../abstracts" as *;
+
+.button {
+  padding: var(--space-s) var(--space);
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: transparent;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  @include hover-lift;
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  &--primary {
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+  }
+
+  &--danger {
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+  }
+
+  &--small {
+    padding: rem(4) rem(12);
+    font-size: var(--font-s);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+}

@@ -1,0 +1,16 @@
+@use "../abstracts" as *;
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space);
+  margin-bottom: var(--space);
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: rem(4);
+    flex: 1 1 rem(224);
+  }
+}
