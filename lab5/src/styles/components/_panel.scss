@@ -1,0 +1,28 @@
+@use "../abstracts" as *;
+
+.panel {
+  padding: var(--space);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  @include up("tablet") {
+    padding: var(--space-l);
+  }
+
+  &__title {
+    margin: 0 0 var(--space);
+    font-size: var(--font-l);
+  }
+
+  &__text {
+    margin: 0 0 var(--space);
+    color: var(--color-muted);
+  }
+
+  &__list {
+    margin: 0;
+    padding-left: var(--space-l);
+  }
+}

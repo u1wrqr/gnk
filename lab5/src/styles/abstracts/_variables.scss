@@ -1,0 +1,78 @@
+@use "functions" as *;
+
+// Відступи, радіуси, шрифти
+$gap: rem(16);
+$gap-sm: rem(8);
+$gap-lg: rem(24);
+$radius: rem(12);
+$radius-sm: rem(8);
+$content-max: rem(1200);
+$font-family:
+  "Inter",
+  system-ui,
+  -apple-system,
+  "Segoe UI",
+  Roboto,
+  sans-serif;
+$font-mono: "JetBrains Mono", Consolas, monospace;
+$fs-small: rem(14);
+$fs-base: rem(16);
+$fs-title: rem(20);
+$fs-h1: clamp(1.75rem, 4vw, 2.25rem);
+$lh-base: 1.5;
+$shadow: 0 1px 2px rgba(31, 36, 51, 0.06);
+$transition:
+  opacity 0.2s ease,
+  transform 0.2s ease;
+
+// Контрольні точки (mobile first)
+$breakpoints: (
+  "tablet": 48em,
+);
+
+// Палітри: ключ → --color-<ключ>
+$palette-light: (
+  "bg": #f3f4f9,
+  "surface": #ffffff,
+  "surface-alt": #eef0fa,
+  "text": #1f2433,
+  "muted": #5a6275,
+  "primary": #3730a3,
+  "on-primary": #ffffff,
+  "border": #dfe2ec,
+  "danger": #b42318,
+  "danger-bg": #fdecea,
+  "ok": #166534,
+  "code-bg": #1f2433,
+  "code-text": #e8eaf6,
+);
+
+$palette-dark: (
+  "bg": #12141c,
+  "surface": #1b1e2b,
+  "surface-alt": #242840,
+  "text": #eceef7,
+  "muted": #aab0c4,
+  "primary": #a5a8ff,
+  "on-primary": #12141c,
+  "border": #313650,
+  "danger": #ff8f84,
+  "danger-bg": #3a1f22,
+  "ok": #6ee7a0,
+  "code-bg": #0e1016,
+);
+
+// Незмінні токени, що експортуються як CSS-змінні
+$tokens: (
+  "space": $gap,
+  "space-s": $gap-sm,
+  "space-l": $gap-lg,
+  "radius": $radius,
+  "radius-s": $radius-sm,
+  "font-base": $fs-base,
+  "font-s": $fs-small,
+  "font-l": $fs-title,
+  "font-xl": $fs-h1,
+  "shadow": $shadow,
+  "content-width": $content-max,
+);

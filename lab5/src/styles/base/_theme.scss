@@ -1,0 +1,12 @@
+@use "../abstracts" as *;
+
+:root {
+  @include theme($palette-light);
+  @include tokens($tokens);
+}
+
+@include dark-scheme {
+  :root {
+    @include theme($palette-dark);
+  }
+}

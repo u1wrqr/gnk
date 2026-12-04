@@ -1,0 +1,16 @@
+@use "../abstracts" as *;
+
+.progress {
+  width: 100%;
+  height: rem(12);
+  accent-color: var(--color-primary);
+}
+
+.report {
+  margin: 0 0 var(--space-s);
+  font-weight: 600;
+
+  &--fail {
+    color: var(--color-danger);
+  }
+}
